@@ -1,17 +1,358 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta lange="en">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,"initial_scale_1.0>
-    <title> Rstaurant Login</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Excellent Restaurant</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f4f0;
+      color: #26201c;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #2b211b;
+      padding: 14px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: Georgia, serif;
+    }
+
+    .logo-icon {
+      color: #c69f59;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .logo-text h2 {
+      color: #f6f1ea;
+      font-size: 16px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    .logo-text p {
+      color: #c69f59;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #f5efe9;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: #e65100;
+    }
+
+    .login-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #e5dfd6;
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 26px rgba(43, 33, 27, 0.08);
+    }
+
+    .card-brand {
+      text-align: center;
+      font-family: Georgia, serif;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid #eee8df;
+    }
+
+    .card-brand .mark {
+      color: #c69f59;
+      font-size: 20px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .card-brand h2 {
+      color: #2b211b;
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    .card-brand p {
+      color: #c69f59;
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-top: 3px;
+    }
+
+    .login-card h1 {
+      color: #e65100;
+      text-align: center;
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #6b625b;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #2b211b;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #faf8f5;
+      border: 1px solid #d8d0c5;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #26201c;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #e65100;
+      background: #ffffff;
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin: 6px 0 22px;
+      color: #5c534c;
+    }
+
+    .remember-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: #e65100;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-login {
+      flex: 2;
+      padding: 13px;
+      background: #e65100;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-login:hover {
+      background: #cc4700;
+    }
+
+    .btn-clear {
+      flex: 1;
+      padding: 13px;
+      background: #f6f4f0;
+      color: #2b211b;
+      border: 1px solid #d8d0c5;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      background: #eae4da;
+    }
+
+    .signup-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13.5px;
+      color: #6b625b;
+    }
+
+    .signup-note a {
+      color: #2b211b;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-around;
+      gap: 15px;
+      padding: 24px 36px;
+      background-color: #2b211b;
+      color: #f5efe9;
+      flex-wrap: wrap;
+    }
+
+    .footer section {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 15px;
+    }
+
+    .footer h3 {
+      color: #c69f59;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: #f5efe9;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #e65100;
+    }
+  </style>
 </head>
 <body>
-    <Header>
 
-    </Header>
-    <main>
-        
-    </main>
+  <header>
+    <a href="#" class="logo">
+      <span class="logo-icon">✦</span>
+      <div class="logo-text">
+        <h2>EXCELLENT</h2>
+        <p>RESTAURANT</p>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="login.html" class="active">Login</a>
+    </nav>
+  </header>
+
+  <main class="login-wrapper">
+    <form class="login-card" action="#" method="post">
+      <div class="card-brand">
+        <span class="mark">✦</span>
+        <h2>EXCELLENT</h2>
+        <p>RESTAURANT</p>
+      </div>
+
+      <h1>Login</h1>
+      <p class="subtitle">Good Food, Good Day — Sign in to continue</p>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required />
+      </div>
+
+      <div class="form-options">
+        <label class="remember-box">
+          <input type="checkbox" name="remember" /> Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-login">Login</button>
+        <button type="reset" class="btn-clear">Clear</button>
+      </div>
+
+      <p class="signup-note">Don't have an account? <a href="#">Sign up</a></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <section>
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">View the Menu</a></li>
+        <li><a href="#">Reserve a Table</a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Contact</h3>
+      <ul>
+        <li>Email: info@excellent.com</li>
+        <li>Phone: +966 50 000 0000</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Hours</h3>
+      <ul>
+        <li>Daily: 12:00 PM – 12:00 AM</li>
+      </ul>
+    </section>
+  </footer>
+
 </body>
 </html>
+```[cite: 2]
